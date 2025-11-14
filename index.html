@@ -1,71 +1,60 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="th">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>ประเภทของเครื่องแม่ข่าย</title>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="styles.css" />
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>RoV Info — หน้าหลัก</title>
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-    <header>
-        <h1>ประเภทของเครื่องแม่ข่าย (Server)</h1>
-        <p>รู้จักกับเครื่องแม่ข่ายแต่ละประเภท พร้อมซอฟต์แวร์ที่นิยมใช้งาน</p>
-    </header>
+  <header class="site-header">
+    <div class="container header-inner">
+      <h1 class="logo">RoV Info</h1>
+      <nav>
+        <a href="index.html" class="nav-link active">หน้าแรก</a>
+        <a href="about.html" class="nav-link">เกี่ยวกับ</a>
+      </nav>
+    </div>
+  </header>
 
-    <main>
-        <section class="server">
-            <h2>1. เครื่องแม่ข่ายเว็บ (Web Server)</h2>
-            <div class="content">
-                <img src="https://images-storage.thaiware.site/tips/2024_08/images/2571_2408291651569W_14.png" alt="เครื่องแม่ข่ายเว็บ" />
-                <div class="text">
-                    <p><strong>หน้าที่หลัก:</strong> ให้บริการเนื้อหาเว็บไซต์แก่ผู้ใช้งานผ่าน HTTP/HTTPS</p>
-                    <p><strong>ตัวอย่างซอฟต์แวร์:</strong></p>
-                    <ul>
-                        <li>Apache HTTP Server</li>
-                        <li>Nginx</li>
-                        <li>Microsoft IIS</li>
-                    </ul>
-                </div>
-            </div>
-        </section>
+  <main class="container">
+    <section class="controls">
+      <input id="search" type="search" placeholder="ค้นหาฮีโร่ (ชื่อ / บทบาท)" />
+      <select id="roleFilter">
+        <option value="">ทั้งหมด</option>
+        <option value="Fighter">Fighter</option>
+        <option value="Marksman">Marksman</option>
+        <option value="Mage">Mage</option>
+        <option value="Assassin">Assassin</option>
+        <option value="Tank">Tank</option>
+        <option value="Support">Support</option>
+      </select>
+      <select id="sortBy">
+        <option value="name">เรียงชื่อ (A–Z)</option>
+        <option value="difficulty">ระดับความยาก (↑)</option>
+        <option value="role">เรียงตามบทบาท</option>
+      </select>
+    </section>
 
-        <section class="server">
-            <h2>2. เครื่องแม่ข่ายฐานข้อมูล (Database Server)</h2>
-            <div class="content">
-                <img src="https://pope2536.wordpress.com/wp-content/uploads/2017/03/55.jpg" alt="เครื่องแม่ข่ายฐานข้อมูล" />
-                <div class="text">
-                    <p><strong>หน้าที่หลัก:</strong> จัดเก็บและให้บริการข้อมูลผ่านระบบฐานข้อมูล</p>
-                    <p><strong>ตัวอย่างซอฟต์แวร์:</strong></p>
-                    <ul>
-                        <li>MySQL / MariaDB</li>
-                        <li>PostgreSQL</li>
-                        <li>Microsoft SQL Server</li>
-                        <li>Oracle Database</li>
-                    </ul>
-                </div>
-            </div>
-        </section>
+    <section id="heroGrid" class="grid">
+      <!-- การ์ดฮีโร่จะถูกสร้างขึ้นจาก script.js -->
+    </section>
+  </main>
 
-        <section class="server">
-            <h2>3. เครื่องแม่ข่ายไฟล์ (File Server)</h2>
-            <div class="content">
-                <img src="https://chaiwat55.wordpress.com/wp-content/uploads/2013/01/net.jpg" alt="เครื่องแม่ข่ายไฟล์" />
-                <div class="text">
-                    <p><strong>หน้าที่หลัก:</strong> ให้บริการแชร์ไฟล์ภายในเครือข่าย</p>
-                    <p><strong>ตัวอย่างซอฟต์แวร์:</strong></p>
-                    <ul>
-                        <li>Samba</li>
-                        <li>Windows Server File Services</li>
-                        <li>NFS (Network File System)</li>
-                    </ul>
-                </div>
-            </div>
-        </section>
-    </main>
+  <footer class="site-footer">
+    <div class="container">
+      <small>ข้อมูลตัวอย่าง — สร้างขึ้นเพื่อการเรียนรู้ &amp; โชว์โค้ด</small>
+    </div>
+  </footer>
 
-    <footer>
-        <p>© สร้าง WEDSITE by Chat gpt ขี้ข้าผม</p>
-    </footer>
+  <!-- Modal รายละเอียดฮีโร่ -->
+  <div id="heroModal" class="modal" aria-hidden="true">
+    <div class="modal-content">
+      <button id="closeModal" class="modal-close" aria-label="ปิด">✕</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
 </body>
 </html>
